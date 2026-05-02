@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Master Prompt: The Systemic Lens Simulation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #08080b;
+            --panel: #121215;
+            --border: #27272a;
+            --text: #d4d4d8;
+            --muted: #9ca3af;
+            --accent: #38bdf8;
+            --danger: #f87171;
+            --warn: #fbbf24;
+            --success: #34d399;
+            --shadow: rgba(0,0,0,0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Space Grotesk', sans-serif;
+            background: radial-gradient(circle at top, #102a4f 0%, #080b18 35%, #020407 100%);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background-image: radial-gradient(circle at 20% 15%, rgba(56,189,248,0.14) 0%, transparent 25%),
+                              radial-gradient(circle at 80% 20%, rgba(16,185,129,0.12) 0%, transparent 20%),
+                              linear-gradient(180deg, rgba(14,21,50,0.95) 0%, rgba(2,4,7,1) 65%);
+        }
+
+        .frame {
+            width: min(100%, 860px);
+            background: rgba(14, 18, 32, 0.98);
+            border: 1px solid rgba(56,189,248,0.22);
+            border-radius: 28px;
+            box-shadow: 0 30px 90px rgba(0,0,0,0.55), 0 0 40px rgba(56,189,248,0.14);
+            overflow: hidden;
+            backdrop-filter: blur(14px);
+        }
+
+        header {
+            padding: 1.8rem 2rem;
+            border-bottom: 1px solid rgba(56,189,248,0.16);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(56,189,248,.24), rgba(96,165,250,0.08));
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.2rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .status-bar {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(120px, 1fr));
+            gap: 0.85rem;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .status-card {
+            padding: 1rem 1.1rem;
+            background: #15161b;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .status-card strong {
+            display: block;
+            margin-bottom: 0.55rem;
+            color: var(--muted);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .status-card span {
+            font-size: 1.1rem;
+            letter-spacing: 0.02em;
+            font-weight: 500;
+        }
+
+        main {
+            padding: 2rem;
+            display: grid;
+            gap: 1.8rem;
+        }
+
+        .text-panel {
+            background: #141418;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.8rem;
+            line-height: 1.8;
+            min-height: 180px;
+        }
+
+        .text-panel p {
+            margin: 0;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .choices {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .choice {
+            width: 100%;
+            text-align: left;
+            padding: 1.25rem 1.3rem;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: #111214;
+            color: var(--text);
+            cursor: pointer;
+            transition: transform .18s ease, border-color .18s ease, background .18s ease;
+        }
+
+        .choice:hover {
+            transform: translateY(-1px);
+            border-color: var(--accent);
+            background: #1e2530;
+        }
+
+        .choice small {
+            display: block;
+            margin-top: 0.75rem;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .footer {
+            padding: 1.4rem 2rem 2rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .button {
+            border: none;
+            border-radius: 16px;
+            padding: 0.95rem 1.35rem;
+            font-size: 0.98rem;
+            cursor: pointer;
+            font-family: inherit;
+            color: #0b1120;
+            background: var(--accent);
+            transition: background .18s ease;
+        }
+
+        .button:hover {
+            background: #22c7ff;
+        }
+
+        .summary {
+            display: none;
+        }
+
+        .summary h2 {
+            margin-top: 0;
+            color: var(--accent);
+        }
+
+        .summary p {
+            margin: 1rem 0;
+            color: var(--text);
+        }
+
+        .summary ul {
+            margin: 0.75rem 0 0;
+            padding-left: 1.2rem;
+            color: var(--muted);
+        }
+
+        .summary ul li {
+            margin-bottom: 0.55rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="frame">
+        <header>
+            <div>
+                <h1>The Master Prompt: The Systemic Lens Simulation</h1>
+            </div>
+            <div class="status-bar">
+                <div class="status-card">
+                    <strong>Step</strong>
+                    <span id="status-step">0 / 10</span>
+                </div>
+                <div class="status-card">
+                    <strong>Systemic Friction</strong>
+                    <span id="status-friction">0</span>
+                </div>
+                <div class="status-card">
+                    <strong>Internalized Toll</strong>
+                    <span id="status-toll">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="text-panel" id="narrative-panel">
+                <p>Choose a path to begin. Each step is a small decision in a larger system. Your choices move the story and change the risk of systemic retaliation and the weight you carry.</p>
+            </section>
+
+            <section class="choices" id="choices-panel"></section>
+
+            <section class="summary" id="summary-panel"></section>
+        </main>
+
+        <div class="footer">
+            <button class="button" id="restart-button" style="display:none;">Restart Simulation</button>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            path: null,
+            step: 0,
+            friction: 0,
+            toll: 0,
+            history: []
+        };
+
+        const story = {
+            intro: [
+                { text: 'The Corporate Associate (Modern Day)', path: 'corporate' },
+                { text: 'The Student Organizer (1960s South)', path: 'organizer' },
+                { text: 'The Resident (1940s Occupied Zone)', path: 'resident' }
+            ],
+
+            corporate: [
+                {
+                    text: 'It is Monday. You are a mid-level analyst on a project with a biased hiring algorithm. Your manager asks you to label a candidate “culturally fit” even though the resume is strong.',
+                    options: [
+                        { text: 'Decline and say the decision must stay evidence-based.', friction: 12, toll: 0, note: 'You protect a candidate but risk a manager’s ire.' },
+                        { text: 'Agree quietly to avoid being labeled difficult.', friction: 0, toll: 12, note: 'You stay safe but internally compromise your standards.' }
+                    ]
+                },
+                {
+                    text: 'A diversity officer wants you to be the face of the campaign, but they also insist you soften your accent and change your presentation style.',
+                    options: [
+                        { text: 'Accept and adjust your words for the campaign.', friction: 8, toll: 8, note: 'You get visibility while losing part of your voice.' },
+                        { text: 'Refuse and insist on authenticity.', friction: 18, toll: 0, note: 'You take the risk of being excluded from the spotlight.' }
+                    ]
+                },
+                {
+                    text: 'A pay audit shows your team is underpaid compared to the wider company. A director asks if you will let it go in exchange for a promotion.',
+                    options: [
+                        { text: 'Press the audit and ask for fair pay for everyone.', friction: 20, toll: 0, note: 'You amplify structural inequity but draw attention.' },
+                        { text: 'Take the promotion and do not push the issue.', friction: 0, toll: 16, note: 'You gain stability but normalize the inequality.' }
+                    ]
+                },
+                {
+                    text: 'Your peer is passed over for a leadership role. They ask you to speak up on their behalf in the weekly review.',
+                    options: [
+                        { text: 'Speak up honestly despite the risk.', friction: 14, toll: 0, note: 'You ally with them and risk retaliation.' },
+                        { text: 'Stay silent to protect your own place.', friction: 0, toll: 14, note: 'You avoid immediate danger but betray solidarity.' }
+                    ]
+                },
+                {
+                    text: 'An HR policy requires “relatability training” that centers a narrow culture. Your identity is not reflected, and participation is mandatory.',
+                    options: [
+                        { text: 'Attend and offer careful critique afterward.', friction: 10, toll: 4, note: 'You comply while making space for change.' },
+                        { text: 'Skip it and cite workload.', friction: 6, toll: 10, note: 'You protect your identity at the cost of being seen as uncooperative.' }
+                    ]
+                },
+                {
+                    text: 'A new AI hiring filter flags applicants with nonstandard names. You can either flag it to leadership or keep quiet to avoid scrutiny.',
+                    options: [
+                        { text: 'Report the bias to the compliance team.', friction: 22, toll: 0, note: 'You challenge the system and become more visible.' },
+                        { text: 'Let it pass and concentrate on your own projects.', friction: 0, toll: 18, note: 'You preserve your position but let harm continue.' }
+                    ]
+                },
+                {
+                    text: 'A colleague at an after-work networking event tries to joke about “not being too political.” You are asked to laugh.',
+                    options: [
+                        { text: 'Refuse to laugh and explain why it matters.', friction: 16, toll: 0, note: 'You risk being labeled a troublemaker.' },
+                        { text: 'Laugh it off to avoid the scene.', friction: 0, toll: 14, note: 'You keep the peace but wear the weight of complicity.' }
+                    ]
+                },
+                {
+                    text: 'The board announces another “restructuring.” You can either help build a narrative that protects your team, or keep your head down and secure your own role.',
+                    options: [
+                        { text: 'Push for your team to stay intact.', friction: 25, toll: 0, note: 'You fight for others with a personal cost.' },
+                        { text: 'Position yourself as indispensable and stay quiet.', friction: 0, toll: 20, note: 'You survive but leave others exposed.' }
+                    ]
+                },
+                {
+                    text: 'The final review arrives. Your performance is good, but leadership requests you take credit for work you did not do in exchange for a retention package.',
+                    options: [
+                        { text: 'Refuse to take credit for someone else.', friction: 18, toll: 0, note: 'You keep your integrity but risk losing the package.' },
+                        { text: 'Accept the package and the false story.', friction: 0, toll: 22, note: 'You gain protection by distorting the record.' }
+                    ]
+                }
+            ],
+
+            organizer: [
+                {
+                    text: 'It is summer in the South. Your student group has secured a permit for a protest, but the local sheriff claims the permit is invalid.',
+                    options: [
+                        { text: 'Lead the march anyway and accept the chance of arrest.', friction: 24, toll: 0, note: 'Visibility carries danger but also power.' },
+                        { text: 'Delay the march until the permit is sorted.', friction: 6, toll: 12, note: 'You choose safety while losing momentum.' }
+                    ]
+                },
+                {
+                    text: 'A national reporter is interested but insists on a “respectable” photo, excluding the younger organizers in plain clothes.',
+                    options: [
+                        { text: 'Ask them to include the whole group.', friction: 12, toll: 0, note: 'You insist on full representation at the risk of losing coverage.' },
+                        { text: 'Agree to the staged photo for exposure.', friction: 0, toll: 14, note: 'You gain publicity while sacrificing honest context.' }
+                    ]
+                },
+                {
+                    text: 'One activist accuses another of being too dark-skinned for the speaking role, citing the press’s preference.',
+                    options: [
+                        { text: 'Call out the colorism and reorganize the roster.', friction: 18, toll: 0, note: 'You confront internal bias and risk splintering trust.' },
+                        { text: 'Let the plan stand to avoid conflict.', friction: 0, toll: 16, note: 'You keep unity at the cost of reinforcing prejudice.' }
+                    ]
+                },
+                {
+                    text: 'The march is met with dogs and water hoses. Someone hands you a sign and says, “You have the strongest voice.”',
+                    options: [
+                        { text: 'Step forward and speak through the violence.', friction: 28, toll: 0, note: 'Successful resistance but high risk.' },
+                        { text: 'Hold back and protect those around you.', friction: 10, toll: 10, note: 'You preserve people while losing immediate impact.' }
+                    ]
+                },
+                {
+                    text: 'A trusted elder says the movement must avoid provocative slogans in the next flyer.',
+                    options: [
+                        { text: 'Agree and tone it down for safety.', friction: 8, toll: 12, note: 'You reduce danger while muting demand.' },
+                        { text: 'Keep the stronger language and accept the backlash.', friction: 22, toll: 0, note: 'You take the hit to keep truth intact.' }
+                    ]
+                },
+                {
+                    text: 'Police begin bringing in activists from the march. Your friend looks at you and asks whether you are ready to take the next action.',
+                    options: [
+                        { text: 'Volunteer to coordinate the next safe house.', friction: 20, toll: 0, note: 'You take responsibility with a likely cost.' },
+                        { text: 'Stay in town and wait for instructions.', friction: 8, toll: 10, note: 'You remain safe but feel useless.' }
+                    ]
+                },
+                {
+                    text: 'A wealthy ally offers bail money if you stop demanding school integration.',
+                    options: [
+                        { text: 'Turn down the offer and keep the demand.', friction: 26, toll: 0, note: 'You reject a compromise that would weaken the cause.' },
+                        { text: 'Accept the funds to keep organizers free.', friction: 0, toll: 22, note: 'You shelter people while yielding principle.' }
+                    ]
+                },
+                {
+                    text: 'The group learns the next march will cross a bridge guarded by state troopers. The elders want you at the front.',
+                    options: [
+                        { text: 'Walk the line and face the troopers first.', friction: 32, toll: 0, note: 'You take the clearest risk to carry the message.' },
+                        { text: 'Remain behind to support the rear.', friction: 10, toll: 12, note: 'You preserve the movement’s depth at a lower profile.' }
+                    ]
+                },
+                {
+                    text: 'A baton strikes the air. You are on the ground and a fellow marcher offers their hand.',
+                    options: [
+                        { text: 'Take the hand and stand with them.', friction: 12, toll: 0, note: 'You choose solidarity despite danger.' },
+                        { text: 'Slip away to avoid detention.', friction: 8, toll: 14, note: 'You survive by withdrawing from the front.' }
+                    ]
+                }
+            ],
+
+            resident: [
+                {
+                    text: 'It is late autumn. Curfew is strict. A neighbor’s parcel is stuck at a checkpoint and they ask you to carry an extra box home.',
+                    options: [
+                        { text: 'Carry the parcel and risk the patrols.', friction: 20, toll: 0, note: 'You help a neighbor but invite scrutiny.' },
+                        { text: 'Refuse and say you cannot be seen.', friction: 0, toll: 14, note: 'You keep yourself safe while letting someone down.' }
+                    ]
+                },
+                {
+                    text: 'A patrol orders you to translate their commands for a frightened family in your building.',
+                    options: [
+                        { text: 'Translate clearly so they are not punished.', friction: 18, toll: 0, note: 'You protect others while signaling cooperation.' },
+                        { text: 'Soften the command to spare the family.', friction: 8, toll: 12, note: 'You risk being caught lying to the patrol.' }
+                    ]
+                },
+                {
+                    text: 'You find a hidden radio in the basement. It could help spread news, but it is illegal.',
+                    options: [
+                        { text: 'Keep the radio and share messages discreetly.', friction: 28, toll: 0, note: 'You preserve connection at grave risk.' },
+                        { text: 'Destroy the radio to erase evidence.', friction: 6, toll: 10, note: 'You prioritize survival over resistance.' }
+                    ]
+                },
+                {
+                    text: 'Your roommate suggests hiding flour from the ration patrol. If caught, the consequences will be severe.',
+                    options: [
+                        { text: 'Hide the flour and hope the patrol misses it.', friction: 24, toll: 0, note: 'You take a risk to feed people.' },
+                        { text: 'Refuse; the patrol is too close.', friction: 0, toll: 16, note: 'You avoid danger but betray trust.' }
+                    ]
+                },
+                {
+                    text: 'An officer demands your papers and says one of the neighbors looks suspicious.',
+                    options: [
+                        { text: 'Protect the neighbor with a white lie.', friction: 22, toll: 0, note: 'You save someone by lying to authority.' },
+                        { text: 'Follow all orders without comment.', friction: 8, toll: 12, note: 'You obey to avoid escalation.' }
+                    ]
+                },
+                {
+                    text: 'The patrol sets a roadblock on the only route to the market. You can either take a longer hidden path or risk the main road.',
+                    options: [
+                        { text: 'Use the hidden path with a small group.', friction: 26, toll: 0, note: 'You avoid the patrol but risk exposure in the alley.' },
+                        { text: 'Go through the main road with your cart.', friction: 10, toll: 12, note: 'You stay visible and accept the chance of inspection.' }
+                    ]
+                },
+                {
+                    text: 'A child asks if you can bring medicine from a prohibited market. It could mean help for their sick mother.',
+                    options: [
+                        { text: 'Agree to fetch it despite the risk.', friction: 30, toll: 0, note: 'You choose care over your own safety.' },
+                        { text: 'Refuse because the penalty is too high.', friction: 0, toll: 18, note: 'You survive but carry the guilt.' }
+                    ]
+                },
+                {
+                    text: 'A guard sees you talking to a partisan messenger. He asks you to identify the group.',
+                    options: [
+                        { text: 'Protect the messenger with a false name.', friction: 34, toll: 0, note: 'You lie to save someone under direct threat.' },
+                        { text: 'Say you do not know them.', friction: 14, toll: 10, note: 'You avoid direct conflict but stay under suspicion.' }
+                    ]
+                },
+                {
+                    text: 'The curfew zone is tightening. You can either accept a sudden relocation order or hide until it passes.',
+                    options: [
+                        { text: 'Move with the order and keep your family together.', friction: 18, toll: 8, note: 'You lose autonomy but avoid being split up.' },
+                        { text: 'Hide and wait for a chance to return.', friction: 24, toll: 0, note: 'You risk discovery to keep your place.' }
+                    ]
+                }
+            ]
+        };
+
+        const narrativePanel = document.getElementById('narrative-panel');
+        const choicesPanel = document.getElementById('choices-panel');
+        const summaryPanel = document.getElementById('summary-panel');
+        const restartButton = document.getElementById('restart-button');
+        const statusStep = document.getElementById('status-step');
+        const statusFriction = document.getElementById('status-friction');
+        const statusToll = document.getElementById('status-toll');
+
+        function updateStatus() {
+            statusStep.textContent = `${state.step} / 10`;
+            statusFriction.textContent = state.friction;
+            statusToll.textContent = state.toll;
+        }
+
+        function renderIntro() {
+            narrativePanel.innerHTML = `<p>Choose one of three paths. Each decision alters your next moment, changes the friction with the system, and deepens the internal weight you carry.</p>`;
+            choicesPanel.innerHTML = story.intro.map(item => `
+                <button class="choice" data-path="${item.path}">${item.text}</button>
+            `).join('');
+            document.querySelectorAll('.choice').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.path = btn.dataset.path;
+                    state.step = 0;
+                    state.friction = 0;
+                    state.toll = 0;
+                    state.history = [];
+                    updateStatus();
+                    renderStep();
+                });
+            });
+            restartButton.style.display = 'none';
+            summaryPanel.style.display = 'none';
+        }
+
+        function chooseOption(index) {
+            const current = story[state.path][state.step];
+            const option = current.options[index];
+            state.friction += option.friction;
+            state.toll += option.toll;
+            state.history.push({ step: state.step + 1, choice: option.text, friction: option.friction, toll: option.toll });
+
+            const randomRoll = Math.random() * 100;
+            const retaliationChance = Math.min(85, 25 + state.friction * 0.8);
+            const collapseChance = Math.min(70, 18 + state.toll * 0.7);
+
+            if (randomRoll < retaliationChance && option.friction > 0) {
+                endWithFailure('Systemic Retaliation: the system reacted to your resistance. The path closes before your next step.');
+                return;
+            }
+
+            if (randomRoll < collapseChance && option.toll > 0 && state.step > 3) {
+                endWithFailure('Internalized Damage: the cost of staying safe has left you broken inside, and the story ends in quiet resignation.');
+                return;
+            }
+
+            state.step += 1;
+            updateStatus();
+            if (state.step >= 10) {
+                showSummary();
+            } else {
+                renderStep();
+            }
+        }
+
+        function renderStep() {
+            const node = story[state.path][state.step];
+            narrativePanel.innerHTML = `<p>${node.text}</p>`;
+            choicesPanel.innerHTML = node.options.map((opt, index) => `
+                <button class="choice" data-index="${index}">
+                    ${opt.text}
+                    <small>${opt.note}</small>
+                </button>
+            `).join('');
+            document.querySelectorAll('.choice').forEach(btn => {
+                btn.addEventListener('click', () => chooseOption(Number(btn.dataset.index)));
+            });
+        }
+
+        function showSummary() {
+            const totalFriction = state.friction;
+            const totalToll = state.toll;
+            const integrity = totalFriction >= totalToll;
+            const survival = totalToll <= totalFriction * 1.2;
+            const finalTone = integrity ? 'The system pushed back, but you kept some part of yourself focused on what mattered.' : 'You survived through compromise, and the cost of that compromise will be part of your story.';
+
+            narrativePanel.innerHTML = `<p>${finalTone}</p>`;
+            const outcome = integrity ? 'Your final record reflects resistance and consequence rather than comfort.' : 'Your final record reflects safety first and an internal debt that may outlive you.';
+
+            summaryPanel.innerHTML = `
+                <h2>Final Summary</h2>
+                <p>${outcome}</p>
+                <ul>
+                    <li>Systemic Friction accumulated: ${totalFriction}</li>
+                    <li>Internalized Toll accumulated: ${totalToll}</li>
+                    <li>Path chosen: ${state.path === 'corporate' ? 'Corporate Associate' : state.path === 'organizer' ? 'Student Organizer' : 'Resident'}</li>
+                    <li>Most consequential choice: “${state.history[state.history.length - 1].choice}”</li>
+                </ul>
+            `;
+            summaryPanel.style.display = 'block';
+            choicesPanel.innerHTML = '';
+            restartButton.style.display = 'inline-block';
+        }
+
+        function endWithFailure(message) {
+            narrativePanel.innerHTML = `<p style="color: var(--danger);">${message}</p>`;
+            choicesPanel.innerHTML = '';
+            summaryPanel.style.display = 'none';
+            restartButton.style.display = 'inline-block';
+        }
+
+        restartButton.addEventListener('click', renderIntro);
+
+        updateStatus();
+        renderIntro();
+    </script>
+</body>
+</html>
