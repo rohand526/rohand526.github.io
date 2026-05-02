@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Systemic Lens: Survival Logic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0d0d;
+            --card: #161616;
+            --accent: #3b82f6;
+            --text: #a1a1aa;
+            --highlight: #ffffff;
+            --border: #262626;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        #game-box {
+            width: 90%;
+            max-width: 750px;
+            background: var(--card);
+            padding: 3rem;
+            border: 1px solid var(--border);
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15rem;
+            color: var(--accent);
+        }
+
+        #story-text {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            color: var(--highlight);
+            font-weight: 300;
+        }
+
+        .choices {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .choice-btn {
+            background: #1f1f1f;
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            color: var(--text);
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .choice-btn:hover {
+            border-color: var(--accent);
+            color: var(--highlight);
+            background: #262626;
+        }
+
+        .event-log {
+            font-size: 0.8rem;
+            color: var(--danger);
+            margin-top: 1rem;
+            font-style: italic;
+            min-height: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-box">
+    <div class="header">
+        <div id="path-label">System Standby</div>
+        <div id="step-label">0/10</div>
+    </div>
+    
+    <div id="content">
+        <p id="story-text">Welcome. In this system, logic is no guarantee of safety. Good choices can fail; bad choices can be rewarded. Watch the shadows.</p>
+        <div id="choices" class="choices"></div>
+        <div id="log" class="event-log"></div>
+    </div>
+</div>
+
+<script>
+    let state = {
+        step: 0,
+        path: null,
+        chaos: 0, // High chaos = higher chance of "bad luck" on good choices
+        toll: 0,  // Internal cost of "bad" choices
+        dead: false
+    };
+
+    const storyData = {
+        start: {
+            choices: [
+                { text: "Enter: The Corporate Associate", next: "corporate" },
+                { text: "Enter: The Southern Student", next: "organizer" },
+                { text: "Enter: The Occupied Resident", next: "neighbor" }
+            ]
+        },
+
+        corporate: [
+            { text: "It’s 8:00 AM. Your manager corners you in the breakroom. He wants you to back-date a compliance report to cover a safety lapse. 'We’re a family,' he whispers.", choices: [{ text: "Refuse. The report must be accurate.", chaos: 5, toll: 0 }, { text: "Sign it. It’s not worth the target on your back.", chaos: 0, toll: 15 }]},
+            { text: "By noon, the office is buzzing. An auditor is in the building. Your manager looks pale and keeps watching your cubicle.", choices: [{ text: "Keep your head down and work.", chaos: 10, toll: 5 }, { text: "Discreetly offer the auditor the real files.", chaos: 30, toll: 0 }]},
+            { text: "Your computer access is suddenly revoked. 'IT glitch,' they say. A security guard is now stationed at the end of your row.", choices: [{ text: "Pack your personal bag quietly.", chaos: 10, toll: 10 }, { text: "Go to HR to demand an explanation.", chaos: 20, toll: 0 }]},
+            { text: "In a closed-door meeting, they offer you a massive 'retention bonus'—if you sign a non-disparagement agreement right now.", choices: [{ text: "Sign and take the money.", chaos: -10, toll: 20 }, { text: "Refuse. You’re recording this on your phone.", chaos: 40, toll: 0 }]},
+            { text: "You’re walking to your car. Your manager is waiting by your driver's side door. He looks desperate, not threatening.", choices: [{ text: "Hear him out.", chaos: 10, toll: 10 }, { text: "Keep walking and call security.", chaos: 20, toll: 0 }]},
+            { text: "The local news releases a story about the safety lapse. They don't name you, but they use a quote only you would know.", choices: [{ text: "Admit it was you to the firm.", chaos: 50, toll: 0 }, { text: "Deny everything and blame a former intern.", chaos: 0, toll: 30 }]},
+            { text: "The firm begins 'Restructuring.' Your entire department is being dissolved. You have one chance to save your peers.", choices: [{ text: "Offer to resign if they keep the others.", chaos: 30, toll: 0 }, { text: "Secure your own severance and leave.", chaos: 0, toll: 20 }]},
+            { text: "Legal summons arrive at your home. You're being sued for breach of contract, regardless of your choices.", choices: [{ text: "Hire a high-end lawyer.", chaos: 10, toll: 10 }, { text: "Represent yourself and go public.", chaos: 40, toll: 0 }]},
+            { text: "The CEO calls you personally. He wants to 'make this right' with a VP position. It’s a bribe, plain and simple.", choices: [{ text: "Take the seat at the table.", chaos: -20, toll: 40 }, { text: "Hang up.", chaos: 60, toll: 0 }]},
+            { text: "The investigation concludes. The company survives, but the culture is exposed. What is your final thought?", choices: [{ text: "It was just business.", chaos: 0, toll: 0 }, { text: "I did what I could.", chaos: 0, toll: 0 }]}
+        ],
+
+        organizer: [
+            { text: "Monday morning. The group is planning a sit-in at the downtown library. The sheriff has a reputation for 'clearing' streets before lunch.", choices: [{ text: "Join the front line of the sit-in.", chaos: 40, toll: 0 }, { text: "Work the phone lines from the church.", chaos: 5, toll: 10 }]},
+            { text: "The sit-in is happening. You see the sheriff’s deputies unfolding their batons. A reporter asks for a statement.", choices: [{ text: "Speak on camera about justice.", chaos: 30, toll: 0 }, { text: "Keep your face hidden to avoid being identified.", chaos: 5, toll: 20 }]},
+            { text: "Tear gas fills the air. In the chaos, someone hands you a brick. 'Defend yourself,' they yell.", choices: [{ text: "Drop the brick and stay non-violent.", chaos: 20, toll: 0 }, { text: "Throw it.", chaos: 60, toll: 15 }]},
+            { text: "You’re in a holding cell. A deputy offers to let you go if you give up the name of the 'outside agitator' funding the group.", choices: [{ text: "Stay silent.", chaos: 20, toll: 0 }, { text: "Give them a fake name to get out.", chaos: 40, toll: 10 }]},
+            { text: "Released. You return home to find a cross burned on the neighbor's lawn—a warning meant for you.", choices: [{ text: "Keep organizing the next march.", chaos: 50, toll: 0 }, { text: "Leave town for a few weeks to cool off.", chaos: -10, toll: 30 }]},
+            { text: "The group is split. Some want to buy guns for protection. Others say it will lead to a massacre.", choices: [{ text: "Vote for the weapons.", chaos: 70, toll: 10 }, { text: "Vote for peace.", chaos: 30, toll: 0 }]},
+            { text: "A 'moderate' white businessman offers a large donation if you remove the 'housing' demands from your platform.", choices: [{ text: "Take the money to keep the lights on.", chaos: 0, toll: 25 }, { text: "Refuse the blood money.", chaos: 30, toll: 0 }]},
+            { text: "A march is scheduled across the bridge. The National Guard is stationed at the midpoint with rifles fixed.", choices: [{ text: "Be the first to step onto the bridge.", chaos: 80, toll: 0 }, { text: "Stay at the back of the line.", chaos: 20, toll: 15 }]},
+            { text: "The bridge is a nightmare of sound and heat. You’re knocked down. A hand reaches out to pull you up.", choices: [{ text: "Take the hand and keep moving.", chaos: 10, toll: 0 }, { text: "Crawl to the side to escape.", chaos: 5, toll: 0 }]},
+            { text: "Years later, a monument is built. Your name is either carved in stone or lost in time. Was it worth it?", choices: [{ text: "Every bit.", chaos: 0, toll: 0 }, { text: "I'm not sure.", chaos: 0, toll: 0 }]}
+        ],
+
+        neighbor: [
+            { text: "The curfew is 6 PM. It’s 5:58 PM. You see a neighbor struggling with a heavy cart in the alley.", choices: [{ text: "Stop and help them.", chaos: 25, toll: 0 }, { text: "Run home to beat the clock.", chaos: 0, toll: 10 }]},
+            { text: "A patrol passes. They don't see you, but they see the neighbor. They start shouting commands in a language you barely know.", choices: [{ text: "Step out and interpret for them.", chaos: 40, toll: 0 }, { text: "Hide behind the trash bins.", chaos: 5, toll: 20 }]},
+            { text: "The neighbor is taken. You find their house key on the ground. You know they have a radio hidden inside.", choices: [{ text: "Enter and retrieve the radio.", chaos: 50, toll: 0 }, { text: "Leave the key where it is.", chaos: 0, toll: 15 }]},
+            { text: "The radio is static and hissing. You hear a voice giving coordinates for a supply drop in the woods.", choices: [{ text: "Attempt to reach the coordinates.", chaos: 60, toll: 0 }, { text: "Destroy the radio to remove evidence.", chaos: 10, toll: 10 }]},
+            { text: "A 'Selection' is announced for the block. Everyone must line up in the square. You are told to bring only your papers.", choices: [{ text: "Bring a hidden knife just in case.", chaos: 70, toll: 5 }, { text: "Follow orders perfectly.", chaos: 10, toll: 0 }]},
+            { text: "In the square, an officer spots your hands. 'You look like a worker,' he says. He moves you to the 'East' line.", choices: [{ text: "Try to slip back to your family in the 'West' line.", chaos: 80, toll: 0 }, { text: "Go East and hope for the best.", chaos: 20, toll: 20 }]},
+            { text: "The East line is forced onto trucks. A woman beside you is whispering a prayer. A guard yells at her to be quiet.", choices: [{ text: "Tell her to be quiet to save her.", chaos: 10, toll: 5 }, { text: "Say nothing.", chaos: 0, toll: 10 }]},
+            { text: "The truck stops. You are at a camp gate. You see a hole in the chain-link fence by the tire iron.", choices: [{ text: "Run for the fence.", chaos: 90, toll: 0 }, { text: "Stay in the truck.", chaos: 30, toll: 0 }]},
+            { text: "You’re in the woods, starving. You see a patrol cabin. There is smoke in the chimney.", choices: [{ text: "Knock and beg for food.", chaos: 70, toll: 0 }, { text: "Keep walking in the cold.", chaos: 40, toll: 0 }]},
+            { text: "The war ends. You are standing in a field of gray. What remains of your soul?", choices: [{ text: "I survived.", chaos: 0, toll: 0 }, { text: "I died long ago.", chaos: 0, toll: 0 }]}
+        ]
+    };
+
+    function processChoice(c) {
+        state.chaos += c.chaos;
+        state.toll += c.toll;
+
+        // The Probability Engine
+        // Higher chaos = higher chance of a "Critical Failure" even on a low-chaos choice.
+        // A random roll between 1-100.
+        let roll = Math.floor(Math.random() * 100);
+        let failureThreshold = 90 + (state.chaos / 10); // Base 10% chance of failure, rises with chaos.
+        
+        if (roll > failureThreshold) {
+            state.dead = true;
+            failGame("A 'random' event occurred. The system decided your time was up despite your best efforts.");
+            return;
+        }
+
+        // Check for success with heavy toll (You 'won' but you're a monster)
+        if (state.toll > 100 && state.step > 5) {
+             state.dead = true;
+             failGame("You survived, but you betrayed so many people that you have been cast out by your own community.");
+             return;
+        }
+
+        state.step++;
+        render();
+    }
+
+    function render() {
+        if (state.step >= 10) {
+            showEnd();
+            return;
+        }
+
+        const node = state.path ? storyData[state.path][state.step] : storyData.start;
+        document.getElementById('path-label').innerText = state.path ? state.path.toUpperCase() : "CHOOSE YOUR SYSTEM";
+        document.getElementById('step-label').innerText = `${state.step + 1}/10`;
+        document.getElementById('story-text').innerText = node.text || "Select your path:";
+        
+        const choicesDiv = document.getElementById('choices');
+        choicesDiv.innerHTML = '';
+        
+        node.choices.forEach(c => {
+            const btn = document.createElement('button');
+            btn.className = 'choice-btn';
+            btn.innerText = c.text;
+            btn.onclick = () => {
+                if (!state.path) {
+                    state.path = c.next;
+                    state.step = 0;
+                    render();
+                } else {
+                    processChoice(c);
+                }
+            };
+            choicesDiv.appendChild(btn);
+        });
+    }
+
+    function failGame(msg) {
+        document.getElementById('content').innerHTML = `
+            <p id="story-text" style="color: #ef4444;">TERMINATED</p>
+            <p id="story-text">${msg}</p>
+            <button class="choice-btn" onclick="location.reload()">TRY AGAIN</button>
+        `;
+    }
+
+    function showEnd() {
+        let finalMsg = state.toll > 50 ? "You survived, but the weight of your compromises has changed you forever. You are a stranger to yourself." : "You survived with your soul intact, though your scars are deep. You are a beacon for those who follow.";
+        document.getElementById('content').innerHTML = `
+            <p id="story-text" style="color: #3b82f6;">SIMULATION COMPLETE</p>
+            <p id="story-text">${finalMsg}</p>
+            <button class="choice-btn" onclick="location.reload()">RESTART</button>
+        `;
+    }
+
+    render();
+</script>
+
+</body>
+</html>
