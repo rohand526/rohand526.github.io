@@ -245,204 +245,299 @@
         const story = {
             intro: [
                 { text: 'The Corporate Associate (Modern Day)', path: 'corporate' },
-                { text: 'The Student Organizer (1960s South)', path: 'organizer' },
-                { text: 'The Resident (1940s Occupied Zone)', path: 'resident' }
+                { text: 'The Civil Rights Activist (1960s South)', path: 'organizer' },
+                { text: 'The Jewish Resident (1940s Holocaust)', path: 'resident' },
+                { text: 'The Japanese American Internee (1940s Internment)', path: 'internment' }
             ],
 
             corporate: [
                 {
-                    text: 'It is Monday. You are a mid-level analyst on a project with a biased hiring algorithm. Your manager asks you to label a candidate “culturally fit” even though the resume is strong.',
+                    text: 'Monday morning. You are a mid-level analyst assigned to a new hiring algorithm. Your manager asks you to mark a candidate “culturally fit” despite the resume being clearly stronger than others.',
                     options: [
-                        { text: 'Decline and say the decision must stay evidence-based.', friction: 12, toll: 0, note: 'You protect a candidate but risk a manager’s ire.' },
-                        { text: 'Agree quietly to avoid being labeled difficult.', friction: 0, toll: 12, note: 'You stay safe but internally compromise your standards.' }
+                        { text: 'Decline and say the decision must stay evidence-based.', friction: 10, toll: 0, score: 2, note: 'You protect a candidate and keep standards honest.' },
+                        { text: 'Agree quietly to avoid being labeled difficult.', friction: 0, toll: 10, score: 0, note: 'You stay safe but compromise your values.' }
                     ]
                 },
                 {
-                    text: 'A diversity officer wants you to be the face of the campaign, but they also insist you soften your accent and change your presentation style.',
+                    text: 'Later, the diversity team asks you to represent the campaign, but they also want you to soften your accent and adjust your story.',
                     options: [
-                        { text: 'Accept and adjust your words for the campaign.', friction: 8, toll: 8, note: 'You get visibility while losing part of your voice.' },
-                        { text: 'Refuse and insist on authenticity.', friction: 18, toll: 0, note: 'You take the risk of being excluded from the spotlight.' }
+                        { text: 'Accept and adapt your delivery for the campaign.', friction: 8, toll: 6, score: 1, note: 'You gain visibility while losing some authenticity.' },
+                        { text: 'Refuse and insist your voice stays unchanged.', friction: 14, toll: 0, score: 2, note: 'You keep your identity and risk losing the spotlight.' }
                     ]
                 },
                 {
-                    text: 'A pay audit shows your team is underpaid compared to the wider company. A director asks if you will let it go in exchange for a promotion.',
+                    text: 'A pay audit reveals your team earns less than peers. A director suggests you let it go if you take the next promotion.',
                     options: [
-                        { text: 'Press the audit and ask for fair pay for everyone.', friction: 20, toll: 0, note: 'You amplify structural inequity but draw attention.' },
-                        { text: 'Take the promotion and do not push the issue.', friction: 0, toll: 16, note: 'You gain stability but normalize the inequality.' }
+                        { text: 'Push the audit and ask for pay equity for the whole team.', friction: 12, toll: 0, score: 2, note: 'You fight systemic inequality despite higher visibility.' },
+                        { text: 'Take the promotion and do not press the issue.', friction: 0, toll: 12, score: 0, note: 'You secure your future while the gap remains.' }
                     ]
                 },
                 {
-                    text: 'Your peer is passed over for a leadership role. They ask you to speak up on their behalf in the weekly review.',
+                    text: 'During the weekly review, a colleague who looks like you is passed over. They ask you to speak up for them.',
                     options: [
-                        { text: 'Speak up honestly despite the risk.', friction: 14, toll: 0, note: 'You ally with them and risk retaliation.' },
-                        { text: 'Stay silent to protect your own place.', friction: 0, toll: 14, note: 'You avoid immediate danger but betray solidarity.' }
+                        { text: 'Stand up and explain the unfairness openly.', friction: 12, toll: 0, score: 2, note: 'You risk your standing to support a peer.' },
+                        { text: 'Stay quiet to protect your own place.', friction: 0, toll: 10, score: 0, note: 'You avoid trouble but leave them behind.' }
                     ]
                 },
                 {
-                    text: 'An HR policy requires “relatability training” that centers a narrow culture. Your identity is not reflected, and participation is mandatory.',
+                    text: 'An HR workshop on “relatability” is mandatory and centers behavior that does not fit your culture.',
                     options: [
-                        { text: 'Attend and offer careful critique afterward.', friction: 10, toll: 4, note: 'You comply while making space for change.' },
-                        { text: 'Skip it and cite workload.', friction: 6, toll: 10, note: 'You protect your identity at the cost of being seen as uncooperative.' }
+                        { text: 'Attend and offer careful critique afterward.', friction: 8, toll: 4, score: 1, note: 'You comply but still push for change gently.' },
+                        { text: 'Skip it and cite workload.', friction: 4, toll: 10, score: 0, note: 'You keep your boundaries at the cost of appearing uncooperative.' }
                     ]
                 },
                 {
-                    text: 'A new AI hiring filter flags applicants with nonstandard names. You can either flag it to leadership or keep quiet to avoid scrutiny.',
+                    text: 'A new AI filter flags applicants with nonstandard names. You can report the bias or let it continue.',
                     options: [
-                        { text: 'Report the bias to the compliance team.', friction: 22, toll: 0, note: 'You challenge the system and become more visible.' },
-                        { text: 'Let it pass and concentrate on your own projects.', friction: 0, toll: 18, note: 'You preserve your position but let harm continue.' }
+                        { text: 'Report the bias to compliance.', friction: 14, toll: 0, score: 2, note: 'You challenge the system and make space safer.' },
+                        { text: 'Ignore it and focus on your own workload.', friction: 0, toll: 12, score: 0, note: 'You protect yourself while letting harm continue.' }
                     ]
                 },
                 {
-                    text: 'A colleague at an after-work networking event tries to joke about “not being too political.” You are asked to laugh.',
+                    text: 'At an after-work event, a colleague jokes about “not being too political.” The room expects you to laugh.',
                     options: [
-                        { text: 'Refuse to laugh and explain why it matters.', friction: 16, toll: 0, note: 'You risk being labeled a troublemaker.' },
-                        { text: 'Laugh it off to avoid the scene.', friction: 0, toll: 14, note: 'You keep the peace but wear the weight of complicity.' }
+                        { text: 'Refuse to laugh and explain why it matters.', friction: 10, toll: 0, score: 2, note: 'You risk being labeled difficult to uphold your values.' },
+                        { text: 'Smile and let the moment pass.', friction: 0, toll: 10, score: 0, note: 'You keep the peace but add to the culture of silence.' }
                     ]
                 },
                 {
-                    text: 'The board announces another “restructuring.” You can either help build a narrative that protects your team, or keep your head down and secure your own role.',
+                    text: 'The company announces another restructuring. Your team is on the line.',
                     options: [
-                        { text: 'Push for your team to stay intact.', friction: 25, toll: 0, note: 'You fight for others with a personal cost.' },
-                        { text: 'Position yourself as indispensable and stay quiet.', friction: 0, toll: 20, note: 'You survive but leave others exposed.' }
+                        { text: 'Push for the team to stay intact.', friction: 16, toll: 0, score: 2, note: 'You advocate for others despite the risk.' },
+                        { text: 'Position yourself as indispensable and stay quiet.', friction: 0, toll: 14, score: 0, note: 'You protect yourself by avoiding the fight.' }
                     ]
                 },
                 {
-                    text: 'The final review arrives. Your performance is good, but leadership requests you take credit for work you did not do in exchange for a retention package.',
+                    text: 'Leadership asks you to take credit for a colleague’s work in exchange for a retention package.',
                     options: [
-                        { text: 'Refuse to take credit for someone else.', friction: 18, toll: 0, note: 'You keep your integrity but risk losing the package.' },
-                        { text: 'Accept the package and the false story.', friction: 0, toll: 22, note: 'You gain protection by distorting the record.' }
+                        { text: 'Refuse and keep the record honest.', friction: 14, toll: 0, score: 2, note: 'You uphold integrity at a personal cost.' },
+                        { text: 'Accept and hope the package shields you.', friction: 0, toll: 14, score: 0, note: 'You survive by distorting what happened.' }
+                    ]
+                },
+                {
+                    text: 'Your year closes with the review complete. You step back to measure what you defended and what you let go.',
+                    options: [
+                        { text: 'Hold to the choices that kept your integrity alive.', friction: 0, toll: 0, score: 0, note: 'A final pause before the score is tallied.' },
+                        { text: 'Accept that survival required compromise.', friction: 0, toll: 0, score: 0, note: 'A quiet admission that every choice had a cost.' }
                     ]
                 }
             ],
 
             organizer: [
                 {
-                    text: 'It is summer in the South. Your student group has secured a permit for a protest, but the local sheriff claims the permit is invalid.',
+                    text: 'It is summer in the South. You are a civil rights activist, and your student group has secured a permit for a protest that the sheriff is trying to cancel.',
                     options: [
-                        { text: 'Lead the march anyway and accept the chance of arrest.', friction: 24, toll: 0, note: 'Visibility carries danger but also power.' },
-                        { text: 'Delay the march until the permit is sorted.', friction: 6, toll: 12, note: 'You choose safety while losing momentum.' }
+                        { text: 'Lead the march anyway and accept the chance of arrest.', friction: 16, toll: 0, score: 2, note: 'You put your body on the line for the cause.' },
+                        { text: 'Delay the march until the permit is settled.', friction: 4, toll: 10, score: 0, note: 'You choose safety while losing momentum.' }
                     ]
                 },
                 {
-                    text: 'A national reporter is interested but insists on a “respectable” photo, excluding the younger organizers in plain clothes.',
+                    text: 'A national reporter wants a “respectable” photo and suggests excluding younger activists in plain clothes.',
                     options: [
-                        { text: 'Ask them to include the whole group.', friction: 12, toll: 0, note: 'You insist on full representation at the risk of losing coverage.' },
-                        { text: 'Agree to the staged photo for exposure.', friction: 0, toll: 14, note: 'You gain publicity while sacrificing honest context.' }
+                        { text: 'Ask them to include the whole group.', friction: 10, toll: 0, score: 2, note: 'You insist on honest representation.' },
+                        { text: 'Agree to the staged photo for exposure.', friction: 0, toll: 12, score: 0, note: 'You gain coverage at the cost of erasing voices.' }
                     ]
                 },
                 {
-                    text: 'One activist accuses another of being too dark-skinned for the speaking role, citing the press’s preference.',
+                    text: 'Some members argue that the next speaker should be someone lighter-skinned to appeal to the press.',
                     options: [
-                        { text: 'Call out the colorism and reorganize the roster.', friction: 18, toll: 0, note: 'You confront internal bias and risk splintering trust.' },
-                        { text: 'Let the plan stand to avoid conflict.', friction: 0, toll: 16, note: 'You keep unity at the cost of reinforcing prejudice.' }
+                        { text: 'Speak against that colorism and keep the original roster.', friction: 14, toll: 0, score: 2, note: 'You face internal bias and protect authenticity.' },
+                        { text: 'Let them make the change to avoid conflict.', friction: 0, toll: 12, score: 0, note: 'You keep peace while enabling prejudice.' }
                     ]
                 },
                 {
-                    text: 'The march is met with dogs and water hoses. Someone hands you a sign and says, “You have the strongest voice.”',
+                    text: 'The march is met with dogs and water hoses. Someone passes you a sign and says, “They need you at the front.”',
                     options: [
-                        { text: 'Step forward and speak through the violence.', friction: 28, toll: 0, note: 'Successful resistance but high risk.' },
-                        { text: 'Hold back and protect those around you.', friction: 10, toll: 10, note: 'You preserve people while losing immediate impact.' }
+                        { text: 'Step forward and speak through the violence.', friction: 18, toll: 0, score: 2, note: 'You take the visible risk to carry the message.' },
+                        { text: 'Stay back to help others move away safely.', friction: 8, toll: 8, score: 1, note: 'You preserve the group while stepping out of the spotlight.' }
                     ]
                 },
                 {
-                    text: 'A trusted elder says the movement must avoid provocative slogans in the next flyer.',
+                    text: 'After the march, elders urge the next flyer to avoid provocative language for safety.',
                     options: [
-                        { text: 'Agree and tone it down for safety.', friction: 8, toll: 12, note: 'You reduce danger while muting demand.' },
-                        { text: 'Keep the stronger language and accept the backlash.', friction: 22, toll: 0, note: 'You take the hit to keep truth intact.' }
+                        { text: 'Agree and tone it down to keep people safe.', friction: 6, toll: 10, score: 0, note: 'You prioritize protection over direct demand.' },
+                        { text: 'Keep the stronger language and accept the backlash.', friction: 18, toll: 0, score: 2, note: 'You preserve truth in the message.' }
                     ]
                 },
                 {
-                    text: 'Police begin bringing in activists from the march. Your friend looks at you and asks whether you are ready to take the next action.',
+                    text: 'Police begin arresting activists. Your friend asks if you will coordinate the next safe house.',
                     options: [
-                        { text: 'Volunteer to coordinate the next safe house.', friction: 20, toll: 0, note: 'You take responsibility with a likely cost.' },
-                        { text: 'Stay in town and wait for instructions.', friction: 8, toll: 10, note: 'You remain safe but feel useless.' }
+                        { text: 'Volunteer to coordinate the safe house.', friction: 16, toll: 0, score: 2, note: 'You take responsibility with clear risk.' },
+                        { text: 'Stay in town and wait for instructions.', friction: 6, toll: 10, score: 0, note: 'You preserve yourself but feel sidelined.' }
                     ]
                 },
                 {
-                    text: 'A wealthy ally offers bail money if you stop demanding school integration.',
+                    text: 'A wealthy ally offers bail money if you remove school integration from the demands.',
                     options: [
-                        { text: 'Turn down the offer and keep the demand.', friction: 26, toll: 0, note: 'You reject a compromise that would weaken the cause.' },
-                        { text: 'Accept the funds to keep organizers free.', friction: 0, toll: 22, note: 'You shelter people while yielding principle.' }
+                        { text: 'Turn down the money and keep the demand.', friction: 20, toll: 0, score: 2, note: 'You refuse a compromise that weakens the cause.' },
+                        { text: 'Take the bail money to keep organizers free.', friction: 0, toll: 14, score: 0, note: 'You protect people while giving ground.' }
                     ]
                 },
                 {
-                    text: 'The group learns the next march will cross a bridge guarded by state troopers. The elders want you at the front.',
+                    text: 'The next march will cross a bridge guarded by state troopers, and the elders want you in the front line.',
                     options: [
-                        { text: 'Walk the line and face the troopers first.', friction: 32, toll: 0, note: 'You take the clearest risk to carry the message.' },
-                        { text: 'Remain behind to support the rear.', friction: 10, toll: 12, note: 'You preserve the movement’s depth at a lower profile.' }
+                        { text: 'Lead the line and face the troopers first.', friction: 22, toll: 0, score: 2, note: 'You accept the greatest risk to move the cause forward.' },
+                        { text: 'Stay at the rear to support the others.', friction: 8, toll: 12, score: 0, note: 'You protect the movement’s depth but avoid the front.' }
                     ]
                 },
                 {
-                    text: 'A baton strikes the air. You are on the ground and a fellow marcher offers their hand.',
+                    text: 'A baton swings across the street. You fall and a fellow marcher offers their hand.',
                     options: [
-                        { text: 'Take the hand and stand with them.', friction: 12, toll: 0, note: 'You choose solidarity despite danger.' },
-                        { text: 'Slip away to avoid detention.', friction: 8, toll: 14, note: 'You survive by withdrawing from the front.' }
+                        { text: 'Take the hand and stand with them.', friction: 10, toll: 0, score: 2, note: 'You keep solidarity even in the struggle.' },
+                        { text: 'Crawl away to avoid detention.', friction: 6, toll: 12, score: 0, note: 'You survive by stepping out of the moment.' }
+                    ]
+                },
+                {
+                    text: 'The march ends. You watch the crowd disperse and consider how much strength it took to stay together.',
+                    options: [
+                        { text: 'Trust the choices that kept the movement intact.', friction: 0, toll: 0, score: 0, note: 'A moment of reflection before the score appears.' },
+                        { text: 'Count the costs of each compromise made today.', friction: 0, toll: 0, score: 0, note: 'A quiet tally of what safety cost the cause.' }
                     ]
                 }
             ],
 
             resident: [
                 {
-                    text: 'It is late autumn. Curfew is strict. A neighbor’s parcel is stuck at a checkpoint and they ask you to carry an extra box home.',
+                    text: 'It is late autumn in an occupied city. You are Jewish, and curfew is strict. A neighbor’s parcel is stuck at a checkpoint and they ask you to carry the extra box home.',
                     options: [
-                        { text: 'Carry the parcel and risk the patrols.', friction: 20, toll: 0, note: 'You help a neighbor but invite scrutiny.' },
-                        { text: 'Refuse and say you cannot be seen.', friction: 0, toll: 14, note: 'You keep yourself safe while letting someone down.' }
+                        { text: 'Carry the parcel and risk the patrols.', friction: 16, toll: 0, score: 2, note: 'You help someone despite the danger.' },
+                        { text: 'Refuse and say you cannot be seen.', friction: 0, toll: 10, score: 0, note: 'You keep yourself safe while letting them bear the burden.' }
                     ]
                 },
                 {
                     text: 'A patrol orders you to translate their commands for a frightened family in your building.',
                     options: [
-                        { text: 'Translate clearly so they are not punished.', friction: 18, toll: 0, note: 'You protect others while signaling cooperation.' },
-                        { text: 'Soften the command to spare the family.', friction: 8, toll: 12, note: 'You risk being caught lying to the patrol.' }
+                        { text: 'Translate clearly so they are not punished.', friction: 14, toll: 0, score: 2, note: 'You protect others by being honest.' },
+                        { text: 'Soften the command to spare them.', friction: 6, toll: 8, score: 1, note: 'You shelter them at some personal risk.' }
                     ]
                 },
                 {
-                    text: 'You find a hidden radio in the basement. It could help spread news, but it is illegal.',
+                    text: 'You find a hidden radio in the basement. It could bring news of the war, but possession is illegal.',
                     options: [
-                        { text: 'Keep the radio and share messages discreetly.', friction: 28, toll: 0, note: 'You preserve connection at grave risk.' },
-                        { text: 'Destroy the radio to erase evidence.', friction: 6, toll: 10, note: 'You prioritize survival over resistance.' }
+                        { text: 'Keep the radio and share news discreetly.', friction: 18, toll: 0, score: 2, note: 'You keep your community informed at risk.' },
+                        { text: 'Destroy it to erase evidence.', friction: 4, toll: 8, score: 0, note: 'You choose safety over connection.' }
                     ]
                 },
                 {
-                    text: 'Your roommate suggests hiding flour from the ration patrol. If caught, the consequences will be severe.',
+                    text: 'Your roommate suggests hiding flour from the ration patrol. If caught, the punishment will be severe.',
                     options: [
-                        { text: 'Hide the flour and hope the patrol misses it.', friction: 24, toll: 0, note: 'You take a risk to feed people.' },
-                        { text: 'Refuse; the patrol is too close.', friction: 0, toll: 16, note: 'You avoid danger but betray trust.' }
+                        { text: 'Hide the flour and hope the patrol misses it.', friction: 18, toll: 0, score: 2, note: 'You take a risk to feed people.' },
+                        { text: 'Refuse; the patrol is too close.', friction: 0, toll: 12, score: 0, note: 'You protect yourself by refusing.' }
                     ]
                 },
                 {
-                    text: 'An officer demands your papers and says one of the neighbors looks suspicious.',
+                    text: 'An officer demands your papers and says one neighbor looks suspicious.',
                     options: [
-                        { text: 'Protect the neighbor with a white lie.', friction: 22, toll: 0, note: 'You save someone by lying to authority.' },
-                        { text: 'Follow all orders without comment.', friction: 8, toll: 12, note: 'You obey to avoid escalation.' }
+                        { text: 'Protect the neighbor with a white lie.', friction: 16, toll: 0, score: 2, note: 'You save someone by shielding them.' },
+                        { text: 'Follow every order without comment.', friction: 6, toll: 10, score: 0, note: 'You avoid escalation at the cost of complicity.' }
                     ]
                 },
                 {
-                    text: 'The patrol sets a roadblock on the only route to the market. You can either take a longer hidden path or risk the main road.',
+                    text: 'The only route to the market is blocked by a roadblock. You can take a hidden path or risk the main street.',
                     options: [
-                        { text: 'Use the hidden path with a small group.', friction: 26, toll: 0, note: 'You avoid the patrol but risk exposure in the alley.' },
-                        { text: 'Go through the main road with your cart.', friction: 10, toll: 12, note: 'You stay visible and accept the chance of inspection.' }
+                        { text: 'Use the hidden path with a small group.', friction: 18, toll: 0, score: 2, note: 'You avoid the patrol while helping others move.' },
+                        { text: 'Take the main road with your cart.', friction: 8, toll: 10, score: 0, note: 'You stay visible and accept the inspection.' }
                     ]
                 },
                 {
-                    text: 'A child asks if you can bring medicine from a prohibited market. It could mean help for their sick mother.',
+                    text: 'A child asks you to bring medicine from a prohibited market because their mother is sick.',
                     options: [
-                        { text: 'Agree to fetch it despite the risk.', friction: 30, toll: 0, note: 'You choose care over your own safety.' },
-                        { text: 'Refuse because the penalty is too high.', friction: 0, toll: 18, note: 'You survive but carry the guilt.' }
+                        { text: 'Agree to fetch it despite the risk.', friction: 20, toll: 0, score: 2, note: 'You choose care over your own safety.' },
+                        { text: 'Refuse because the penalty is too high.', friction: 0, toll: 12, score: 0, note: 'You survive but carry the guilt.' }
                     ]
                 },
                 {
-                    text: 'A guard sees you talking to a partisan messenger. He asks you to identify the group.',
+                    text: 'A guard sees you speaking to a partisan messenger and asks you to identify them.',
                     options: [
-                        { text: 'Protect the messenger with a false name.', friction: 34, toll: 0, note: 'You lie to save someone under direct threat.' },
-                        { text: 'Say you do not know them.', friction: 14, toll: 10, note: 'You avoid direct conflict but stay under suspicion.' }
+                        { text: 'Protect the messenger with a false name.', friction: 20, toll: 0, score: 2, note: 'You lie to save someone under direct threat.' },
+                        { text: 'Say you do not know them.', friction: 10, toll: 8, score: 0, note: 'You avoid direct conflict but still raise suspicion.' }
                     ]
                 },
                 {
-                    text: 'The curfew zone is tightening. You can either accept a sudden relocation order or hide until it passes.',
+                    text: 'The curfew zone is tightening. You can accept the relocation order or hide until it passes.',
                     options: [
-                        { text: 'Move with the order and keep your family together.', friction: 18, toll: 8, note: 'You lose autonomy but avoid being split up.' },
-                        { text: 'Hide and wait for a chance to return.', friction: 24, toll: 0, note: 'You risk discovery to keep your place.' }
+                        { text: 'Move with the order and keep your family together.', friction: 14, toll: 6, score: 1, note: 'You sacrifice autonomy to preserve the family.' },
+                        { text: 'Hide and wait for a chance to return.', friction: 20, toll: 0, score: 2, note: 'You risk discovery to keep your home.' }
+                    ]
+                },
+                {
+                    text: 'The war ends and the city is a field of gray. You stand and think about what you protected and what you had to give up.',
+                    options: [
+                        { text: 'Hold to the choices that kept your people safe.', friction: 0, toll: 0, score: 0, note: 'A final reflection before the summary.' },
+                        { text: 'Remember every compromise made to survive.', friction: 0, toll: 0, score: 0, note: 'A quiet tally of survival under occupation.' }
+                    ]
+                }
+            ],
+
+            internment: [
+                {
+                    text: 'You arrive at a Japanese American internment camp. The sky is wide, the barracks are bare, and you must learn the rules to keep your family together.',
+                    options: [
+                        { text: 'Help a neighbor carry their trunks into the block.', friction: 14, toll: 0, score: 2, note: 'You begin the camp with solidarity and care.' },
+                        { text: 'Keep your family close and settle in first.', friction: 0, toll: 10, score: 0, note: 'You protect your own while missing a chance to help.' }
+                    ]
+                },
+                {
+                    text: 'The camp school needs volunteers to distribute notices. You can step up or stay away from the administration.',
+                    options: [
+                        { text: 'Volunteer to share the notices.', friction: 10, toll: 0, score: 2, note: 'You engage with the community and the system.' },
+                        { text: 'Avoid the administration and keep your distance.', friction: 0, toll: 10, score: 0, note: 'You keep yourself safe from scrutiny.' }
+                    ]
+                },
+                {
+                    text: 'Officials hand out the loyalty questionnaire, telling everyone to answer truthfully. Your neighbor asks what you will do.',
+                    options: [
+                        { text: 'Discuss the questions quietly and answer with care.', friction: 12, toll: 0, score: 2, note: 'You navigate a dangerous system with thoughtfulness.' },
+                        { text: 'Answer as the officials suggest to avoid trouble.', friction: 0, toll: 12, score: 0, note: 'You comply for safety but sacrifice dignity.' }
+                    ]
+                },
+                {
+                    text: 'A camp director asks you to report anyone they deem “disloyal.”',
+                    options: [
+                        { text: 'Refuse and tell the director you cannot betray neighbors.', friction: 16, toll: 0, score: 2, note: 'You protect community trust at personal risk.' },
+                        { text: 'Agree and say you will keep an eye on things.', friction: 0, toll: 14, score: 0, note: 'You use compliance to stay safe in the system.' }
+                    ]
+                },
+                {
+                    text: 'In the mess hall line, a family with a sick child asks for extra rice.',
+                    options: [
+                        { text: 'Share your ration with them.', friction: 18, toll: 0, score: 2, note: 'You choose compassion over your own full plate.' },
+                        { text: 'Tell them you need your own food to survive.', friction: 0, toll: 10, score: 0, note: 'You prioritize your family under harsh conditions.' }
+                    ]
+                },
+                {
+                    text: 'A hidden letter arrives from a relative outside the camp. You can help deliver it quietly.',
+                    options: [
+                        { text: 'Help deliver the letter carefully.', friction: 18, toll: 0, score: 2, note: 'You keep outside connections alive despite the risk.' },
+                        { text: 'Leave it alone to avoid involvement.', friction: 0, toll: 12, score: 0, note: 'You choose distance to protect yourself.' }
+                    ]
+                },
+                {
+                    text: 'The camp begins recruiting workers for the office. You are offered a job that could win favor with authorities.',
+                    options: [
+                        { text: 'Decline and stay with your friends.', friction: 6, toll: 8, score: 1, note: 'You avoid collaboration but lose a chance to influence.' },
+                        { text: 'Accept to help from inside the system.', friction: 0, toll: 12, score: 0, note: 'You use survival to gain a small measure of safety.' }
+                    ]
+                },
+                {
+                    text: 'A notice says those deemed “disloyal” will be moved to a separate camp. You can sign a petition in support of a neighbor who refuses.',
+                    options: [
+                        { text: 'Sign the petition and oppose the move.', friction: 18, toll: 0, score: 2, note: 'You stand with someone targeted by the system.' },
+                        { text: 'Stay out of it to avoid trouble.', friction: 0, toll: 14, score: 0, note: 'You preserve yourself by staying silent.' }
+                    ]
+                },
+                {
+                    text: 'Officials ask who will take the first steps toward resettlement after the camp closes.',
+                    options: [
+                        { text: 'Volunteer to go early and help others settle.', friction: 14, toll: 0, score: 2, note: 'You accept uncertainty to keep others from going alone.' },
+                        { text: 'Wait until your family feels ready.', friction: 0, toll: 10, score: 0, note: 'You choose caution over being the first to leave.' }
+                    ]
+                },
+                {
+                    text: 'Leaving the camp, you look back at the barbed wire and think about what it cost to survive.',
+                    options: [
+                        { text: 'Remember the helpers and the choices that kept people alive.', friction: 0, toll: 0, score: 0, note: 'A final reflection on resilience.' },
+                        { text: 'Count the compromises that made the week bearable.', friction: 0, toll: 0, score: 0, note: 'A final reflection on survival through surrender.' }
                     ]
                 }
             ]
@@ -463,7 +558,7 @@
         }
 
         function renderIntro() {
-            narrativePanel.innerHTML = `<p>Choose one of three paths. Each decision alters your next moment, changes the friction with the system, and deepens the internal weight you carry.</p>`;
+            narrativePanel.innerHTML = `<p>Choose one of four paths. Every step is part of a shared story, and your choices will be scored only after all 10 questions are answered.</p>`;
             choicesPanel.innerHTML = story.intro.map(item => `
                 <button class="choice" data-path="${item.path}">${item.text}</button>
             `).join('');
@@ -473,6 +568,7 @@
                     state.step = 0;
                     state.friction = 0;
                     state.toll = 0;
+                    state.score = 0;
                     state.history = [];
                     updateStatus();
                     renderStep();
@@ -487,21 +583,8 @@
             const option = current.options[index];
             state.friction += option.friction;
             state.toll += option.toll;
+            state.score += option.score || 0;
             state.history.push({ step: state.step + 1, choice: option.text, friction: option.friction, toll: option.toll });
-
-            const randomRoll = Math.random() * 100;
-            const retaliationChance = Math.min(85, 25 + state.friction * 0.8);
-            const collapseChance = Math.min(70, 18 + state.toll * 0.7);
-
-            if (randomRoll < retaliationChance && option.friction > 0) {
-                endWithFailure('Systemic Retaliation: the system reacted to your resistance. The path closes before your next step.');
-                return;
-            }
-
-            if (randomRoll < collapseChance && option.toll > 0 && state.step > 3) {
-                endWithFailure('Internalized Damage: the cost of staying safe has left you broken inside, and the story ends in quiet resignation.');
-                return;
-            }
 
             state.step += 1;
             updateStatus();
@@ -529,32 +612,24 @@
         function showSummary() {
             const totalFriction = state.friction;
             const totalToll = state.toll;
-            const integrity = totalFriction >= totalToll;
-            const survival = totalToll <= totalFriction * 1.2;
-            const finalTone = integrity ? 'The system pushed back, but you kept some part of yourself focused on what mattered.' : 'You survived through compromise, and the cost of that compromise will be part of your story.';
+            const totalScore = state.score;
+            const pathName = state.path === 'corporate' ? 'Corporate Associate' : state.path === 'organizer' ? 'Civil Rights Activist' : state.path === 'resident' ? 'Jewish Resident' : 'Japanese American Internee';
+            const finalTone = totalScore >= 16 ? 'You leaned toward the morally right choice more often than not, even when the system pushed back.' : totalScore >= 10 ? 'You balanced survival and integrity under pressure, with some compromises along the way.' : 'You chose safety more often than resistance, and the cost of that compromise shows in the toll you carry.';
 
             narrativePanel.innerHTML = `<p>${finalTone}</p>`;
-            const outcome = integrity ? 'Your final record reflects resistance and consequence rather than comfort.' : 'Your final record reflects safety first and an internal debt that may outlive you.';
-
             summaryPanel.innerHTML = `
                 <h2>Final Summary</h2>
-                <p>${outcome}</p>
+                <p>Your cumulative choices are now set. This score reflects how often you chose the path that resisted the system rather than simply protected yourself.</p>
                 <ul>
+                    <li>Path chosen: ${pathName}</li>
+                    <li>Score: ${totalScore} / 20</li>
                     <li>Systemic Friction accumulated: ${totalFriction}</li>
                     <li>Internalized Toll accumulated: ${totalToll}</li>
-                    <li>Path chosen: ${state.path === 'corporate' ? 'Corporate Associate' : state.path === 'organizer' ? 'Student Organizer' : 'Resident'}</li>
-                    <li>Most consequential choice: “${state.history[state.history.length - 1].choice}”</li>
+                    <li>Last choice: “${state.history[state.history.length - 1].choice}”</li>
                 </ul>
             `;
             summaryPanel.style.display = 'block';
             choicesPanel.innerHTML = '';
-            restartButton.style.display = 'inline-block';
-        }
-
-        function endWithFailure(message) {
-            narrativePanel.innerHTML = `<p style="color: var(--danger);">${message}</p>`;
-            choicesPanel.innerHTML = '';
-            summaryPanel.style.display = 'none';
             restartButton.style.display = 'inline-block';
         }
 
