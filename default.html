@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Master Prompt: The Systemic Lens Simulation</title>
+    <title>The Systemic Lens: Interactive Narrative</title>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -68,33 +68,7 @@
         }
 
         .status-bar {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(120px, 1fr));
-            gap: 0.85rem;
-            width: 100%;
-            max-width: 600px;
-        }
-
-        .status-card {
-            padding: 1rem 1.1rem;
-            background: #15161b;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-        }
-
-        .status-card strong {
-            display: block;
-            margin-bottom: 0.55rem;
-            color: var(--muted);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
-
-        .status-card span {
-            font-size: 1.1rem;
-            letter-spacing: 0.02em;
-            font-weight: 500;
+            display: none;
         }
 
         main {
@@ -199,58 +173,477 @@
 <body>
     <div class="frame">
         <header>
-            <div>
-                <h1>The Master Prompt: The Systemic Lens Simulation</h1>
-            </div>
-            <div class="status-bar">
-                <div class="status-card">
-                    <strong>Step</strong>
-                    <span id="status-step">0 / 10</span>
-                </div>
-                <div class="status-card">
-                    <strong>Systemic Friction</strong>
-                    <span id="status-friction">0</span>
-                </div>
-                <div class="status-card">
-                    <strong>Internalized Toll</strong>
-                    <span id="status-toll">0</span>
-                </div>
-            </div>
+            <h1>The Systemic Lens: Interactive Narrative</h1>
         </header>
-
         <main>
             <section class="text-panel" id="narrative-panel">
-                <p>Choose a path to begin. Each step is a small decision in a larger system. Your choices move the story and change the risk of systemic retaliation and the weight you carry.</p>
+                <p>Welcome. Choose your path and see where your choices lead.</p>
             </section>
-
             <section class="choices" id="choices-panel"></section>
-
             <section class="summary" id="summary-panel"></section>
         </main>
-
         <div class="footer">
-            <button class="button" id="restart-button" style="display:none;">Restart Simulation</button>
+            <button class="button" id="restart-button" style="display:none;">Restart</button>
         </div>
     </div>
 
     <script>
         const state = {
             path: null,
-            step: 0,
-            friction: 0,
-            toll: 0,
+            nodeId: 'start',
+            score: 0,
+            stepCount: 0,
             history: []
         };
 
-        const story = {
-            intro: [
-                { text: 'The Corporate Associate (Modern Day)', path: 'corporate' },
-                { text: 'The Civil Rights Activist (1960s South)', path: 'organizer' },
-                { text: 'The Jewish Resident (1940s Holocaust)', path: 'resident' },
-                { text: 'The Japanese American Internee (1940s Internment)', path: 'internment' }
-            ],
+        const nodes = {
+            start: {
+                text: 'Choose your path:',
+                choices: [
+                    { text: 'The Corporate Associate (Modern Day)', next: 'corp_1', score: 0 },
+                    { text: 'The Civil Rights Activist (1960s South)', next: 'act_1', score: 0 },
+                    { text: 'The Jewish Resident (1940s Holocaust)', next: 'jew_1', score: 0 },
+                    { text: 'The Japanese American Internee (1940s)', next: 'int_1', score: 0 }
+                ]
+            },
 
-            corporate: [
+            // CORPORATE PATH
+            corp_1: {
+                text: 'Monday morning. Your manager asks you to mark a strong candidate as "culturally unfit" to justify another hire.',
+                choices: [
+                    { text: 'Decline and keep the assessment honest.', next: 'corp_2a', score: 2 },
+                    { text: 'Agree to avoid being labeled difficult.', next: 'corp_2b', score: 0 }
+                ]
+            },
+            corp_2a: {
+                text: 'The manager is upset. You are removed from the promotion list. But word spreads about your stand.',
+                choices: [
+                    { text: 'Document what happened and pursue it.', next: 'corp_3a', score: 2 },
+                    { text: 'Accept and move forward quietly.', next: 'corp_3b', score: 1 }
+                ]
+            },
+            corp_2b: {
+                text: 'The candidate does not get the job. An audit begins about hiring practices. You are questioned.',
+                choices: [
+                    { text: 'Admit your bias and cooperate.', next: 'corp_3c', score: 1 },
+                    { text: 'Deny everything.', next: 'corp_end_fired', score: -1 }
+                ]
+            },
+            corp_3a: {
+                text: 'HR investigates. Your evidence holds up. New policies begin to change.',
+                choices: [
+                    { text: 'Reflect on your choices.', next: 'corp_end_win', score: 2 },
+                    { text: 'Keep quiet and move on.', next: 'corp_end_partial', score: 1 }
+                ]
+            },
+            corp_3b: {
+                text: 'Time passes. Nothing changes. You wonder if you did enough.',
+                choices: [
+                    { text: 'Accept it.', next: 'corp_end_resign', score: 0 },
+                    { text: 'Try again with allies.', next: 'corp_end_partial', score: 1 }
+                ]
+            },
+            corp_3c: {
+                text: 'Auditors believe you and shift policies.',
+                choices: [
+                    { text: 'Accept the outcome.', next: 'corp_end_win', score: 2 },
+                    { text: 'Move on quietly.', next: 'corp_end_partial', score: 1 }
+                ]
+            },
+            corp_end_win: { text: 'You left transformed. You stood for something larger than yourself.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            corp_end_partial: { text: 'You survived with your job, though uncertain if you did enough.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            corp_end_resign: { text: 'You accepted the system. It became part of you.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            corp_end_fired: { text: 'You are fired for breach of conduct.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+
+            // ACTIVIST PATH
+            act_1: {
+                text: 'Summer 1963. Your activist group plans a sit-in. The sheriff is known for violence.',
+                choices: [
+                    { text: 'Join the front line of the sit-in.', next: 'act_2a', score: 2 },
+                    { text: 'Work coordination from church.', next: 'act_2b', score: 0 }
+                ]
+            },
+            act_2a: {
+                text: 'You are at the library entrance with others. Police arrive within minutes.',
+                choices: [
+                    { text: 'Stay seated and speak to press.', next: 'act_3a', score: 2 },
+                    { text: 'Stay seated and stay silent.', next: 'act_3b', score: 1 }
+                ]
+            },
+            act_2b: {
+                text: 'You coordinate safety and media. Safer, but removed from action.',
+                choices: [
+                    { text: 'Push to join the next event.', next: 'act_3c', score: 1 },
+                    { text: 'Stay in coordination.', next: 'act_3d', score: 0 }
+                ]
+            },
+            act_3a: {
+                text: 'A reporter interviews you. You become the face. Police approach.',
+                choices: [
+                    { text: 'Stay and face arrest with dignity.', next: 'act_4a', score: 2 },
+                    { text: 'Leave before they reach you.', next: 'act_4b', score: 1 }
+                ]
+            },
+            act_3b: {
+                text: 'Police place you under arrest.',
+                choices: [
+                    { text: 'Refuse to cooperate and be defiant.', next: 'act_4c', score: 2 },
+                    { text: 'Cooperate to get out quickly.', next: 'act_4d', score: 0 }
+                ]
+            },
+            act_3c: {
+                text: 'Elders ask you to lead a march. More dangerous.',
+                choices: [
+                    { text: 'Accept and prepare.', next: 'act_4e', score: 2 },
+                    { text: 'Decline and stay safe.', next: 'act_3d', score: 0 }
+                ]
+            },
+            act_3d: {
+                text: 'Weeks pass. Fellow activists are arrested.',
+                choices: [
+                    { text: 'Finally step forward for action.', next: 'act_end_late', score: 1 },
+                    { text: 'Continue in background.', next: 'act_end_safe', score: 0 }
+                ]
+            },
+            act_4a: {
+                text: 'You spend the night in jail. Bailed out by morning. Your image is in newspapers.',
+                choices: [
+                    { text: 'Use visibility to organize.', next: 'act_end_leader', score: 2 },
+                    { text: 'Rest and avoid attention.', next: 'act_end_partial', score: 1 }
+                ]
+            },
+            act_4b: {
+                text: 'You slip away. Your group knows you left. Trust is damaged.',
+                choices: [
+                    { text: 'Rejoin and rebuild.', next: 'act_end_redeem', score: 1 },
+                    { text: 'Quietly exit.', next: 'act_end_left', score: -1 }
+                ]
+            },
+            act_4c: {
+                text: 'You refuse to cooperate. Two weeks in jail. Your resolve strengthens.',
+                choices: [
+                    { text: 'Use this to organize.', next: 'act_end_leader', score: 2 },
+                    { text: 'The trauma changes you.', next: 'act_end_broken', score: -1 }
+                ]
+            },
+            act_4d: {
+                text: 'Released quickly. Word spreads you cooperated. Trust is broken.',
+                choices: [
+                    { text: 'Rebuild through brave action.', next: 'act_end_redeem', score: 1 },
+                    { text: 'Leave quietly.', next: 'act_end_left', score: -1 }
+                ]
+            },
+            act_4e: {
+                text: 'The march happens. Dogs and hoses. You are arrested.',
+                choices: [
+                    { text: 'Tell your story.', next: 'act_end_leader', score: 2 },
+                    { text: 'Keep quiet.', next: 'act_end_broken', score: 0 }
+                ]
+            },
+            act_end_leader: { text: 'You became a recognized figure in the movement. The cost was high.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            act_end_partial: { text: 'You balance safety and action. Part of something larger.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            act_end_safe: { text: 'The movement continues without you.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            act_end_late: { text: 'You finally step forward, but the energy has shifted.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            act_end_redeem: { text: 'You prove yourself through action. Forgiven and trusted again.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            act_end_left: { text: 'You step away, unable to continue.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            act_end_broken: { text: 'The trauma breaks something in you.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+
+            // JEWISH PATH
+            jew_1: {
+                text: 'Autumn 1942. A neighbor\'s parcel is stuck at checkpoint. They ask you to carry it.',
+                choices: [
+                    { text: 'Carry it and risk the patrols.', next: 'jew_2a', score: 2 },
+                    { text: 'Refuse to avoid attention.', next: 'jew_2b', score: 0 }
+                ]
+            },
+            jew_2a: {
+                text: 'A patrol stops you. What do you have?',
+                choices: [
+                    { text: 'Tell the truth.', next: 'jew_3a', score: 1 },
+                    { text: 'Lie and say it\'s your ration.', next: 'jew_3b', score: 1 }
+                ]
+            },
+            jew_2b: {
+                text: 'Your neighbor carries it alone. Later, they were stopped but let through.',
+                choices: [
+                    { text: 'Help them next time.', next: 'jew_3c', score: 1 },
+                    { text: 'Stay away to protect yourself.', next: 'jew_3d', score: -1 }
+                ]
+            },
+            jew_3a: {
+                text: 'You tell the truth. The officer lets you go. Word spreads you are trustworthy.',
+                choices: [
+                    { text: 'Build a network helping people.', next: 'jew_4a', score: 2 },
+                    { text: 'That was luck. Stay quiet.', next: 'jew_4b', score: 0 }
+                ]
+            },
+            jew_3b: {
+                text: 'The patrol does not believe you. They find food not in your ration.',
+                choices: [
+                    { text: 'Admit you helped a neighbor.', next: 'jew_4c', score: 0 },
+                    { text: 'Stick to the lie.', next: 'jew_4c', score: 0 }
+                ]
+            },
+            jew_3c: {
+                text: 'Your neighbor is watched. Helping openly would draw attention.',
+                choices: [
+                    { text: 'Find subtle ways to help.', next: 'jew_4d', score: 1 },
+                    { text: 'You\'ve risked enough.', next: 'jew_3d', score: 0 }
+                ]
+            },
+            jew_3d: {
+                text: 'Days pass. Your neighbor seems distant. You chose safety over solidarity.',
+                choices: [
+                    { text: 'Try to reconnect.', next: 'jew_4a', score: 1 },
+                    { text: 'Accept the distance.', next: 'jew_end_alone', score: -1 }
+                ]
+            },
+            jew_4a: {
+                text: 'You become part of an underground network. Dangerous work.',
+                choices: [
+                    { text: 'Continue fully committed.', next: 'jew_end_network', score: 2 },
+                    { text: 'Help while pulling back.', next: 'jew_end_partial', score: 1 }
+                ]
+            },
+            jew_4b: {
+                text: 'You live quietly, helping when asked.',
+                choices: [
+                    { text: 'The war ends. You survived.', next: 'jew_end_survivor', score: 1 },
+                    { text: 'The war ends. You survived.', next: 'jew_end_survivor', score: 1 }
+                ]
+            },
+            jew_4c: {
+                text: 'You are arrested. They want names.',
+                choices: [
+                    { text: 'Protect the network. Say nothing.', next: 'jew_end_imprisoned', score: 2 },
+                    { text: 'Tell something to stop the pain.', next: 'jew_end_betrayer', score: -2 }
+                ]
+            },
+            jew_4d: {
+                text: 'You leave food at places, pass messages. A slow dance.',
+                choices: [
+                    { text: 'Keep going as long as you can.', next: 'jew_end_network', score: 2 },
+                    { text: 'This is too dangerous.', next: 'jew_end_guilty', score: 0 }
+                ]
+            },
+            jew_end_network: { text: 'Many people lived because of your choices.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            jew_end_partial: { text: 'You helped while staying safe enough to survive.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            jew_end_survivor: { text: 'You survived. The cost of caution is internal.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            jew_end_alone: { text: 'You survived alone. Isolation hollowed you out.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            jew_end_guilty: { text: 'You stopped helping. People were caught. Guilt forever.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            jew_end_imprisoned: { text: 'You were imprisoned for your silence. Unbroken.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            jew_end_betrayer: { text: 'You betrayed others to save yourself.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+
+            // INTERNEE PATH
+            int_1: {
+                text: 'April 1942. You arrive at an internment camp. A neighbor struggles with luggage.',
+                choices: [
+                    { text: 'Help them carry their things.', next: 'int_2a', score: 2 },
+                    { text: 'Focus on settling your family first.', next: 'int_2b', score: 0 }
+                ]
+            },
+            int_2a: {
+                text: 'You help. That evening, they introduce you to a group planning quiet resistance.',
+                choices: [
+                    { text: 'Join their circle.', next: 'int_3a', score: 2 },
+                    { text: 'Be polite but keep distance.', next: 'int_3b', score: 0 }
+                ]
+            },
+            int_2b: {
+                text: 'You settle your family. Others keep to themselves.',
+                choices: [
+                    { text: 'Reach out and make connections.', next: 'int_3c', score: 1 },
+                    { text: 'Keep your family isolated.', next: 'int_3d', score: -1 }
+                ]
+            },
+            int_3a: {
+                text: 'The group discusses refusing the loyalty questionnaire. Risky.',
+                choices: [
+                    { text: 'Refuse with them.', next: 'int_4a', score: 2 },
+                    { text: 'Answer doubtfully.', next: 'int_4b', score: 0 }
+                ]
+            },
+            int_3b: {
+                text: 'The group resists quietly. Authorities watch them.',
+                choices: [
+                    { text: 'Eventually join their efforts.', next: 'int_4c', score: 1 },
+                    { text: 'Stay compliant.', next: 'int_4d', score: 0 }
+                ]
+            },
+            int_3c: {
+                text: 'You meet other families. Life has a rhythm.',
+                choices: [
+                    { text: 'Build quiet alliances.', next: 'int_4e', score: 1 },
+                    { text: 'Observe and stay neutral.', next: 'int_4f', score: 0 }
+                ]
+            },
+            int_3d: {
+                text: 'Your family stays apart. Others pity or resent you.',
+                choices: [
+                    { text: 'Open up to neighbors.', next: 'int_4g', score: 1 },
+                    { text: 'Isolation protects you.', next: 'int_end_isolated', score: -1 }
+                ]
+            },
+            int_4a: {
+                text: 'You refuse. Officials notice.',
+                choices: [
+                    { text: 'Stand firm when questioned.', next: 'int_5a', score: 2 },
+                    { text: 'Change your answer.', next: 'int_5b', score: -1 }
+                ]
+            },
+            int_4b: {
+                text: 'Officials question you but do not act. Flagged but not arrested.',
+                choices: [
+                    { text: 'Continue quiet resistance.', next: 'int_4e', score: 1 },
+                    { text: 'Cooperate fully.', next: 'int_4d', score: 0 }
+                ]
+            },
+            int_4c: {
+                text: 'The group welcomes you. Some are distrustful.',
+                choices: [
+                    { text: 'Prove yourself through action.', next: 'int_5a', score: 1 },
+                    { text: 'Help subtly.', next: 'int_4e', score: 1 }
+                ]
+            },
+            int_4d: {
+                text: 'You cooperate. Resettlement paperwork arrives early.',
+                choices: [
+                    { text: 'You can leave early.', next: 'int_end_freed', score: 1 },
+                    { text: 'You can leave early.', next: 'int_end_freed', score: 1 }
+                ]
+            },
+            int_4e: {
+                text: 'You and neighbors share resources. Build community.',
+                choices: [
+                    { text: 'Help someone resist.', next: 'int_5c', score: 2 },
+                    { text: 'Keep community alive.', next: 'int_end_resilient', score: 1 }
+                ]
+            },
+            int_4f: {
+                text: 'You observe. Safe but apart.',
+                choices: [
+                    { text: 'Resettlement comes and you leave.', next: 'int_end_neutral', score: 0 },
+                    { text: 'Resettlement comes and you leave.', next: 'int_end_neutral', score: 0 }
+                ]
+            },
+            int_4g: {
+                text: 'Your neighbors welcome you. You become part of the community.',
+                choices: [
+                    { text: 'Help grows from this.', next: 'int_end_resilient', score: 2 },
+                    { text: 'You are now part of something.', next: 'int_end_resilient', score: 1 }
+                ]
+            },
+            int_5a: {
+                text: 'Authorities move you to a separate section. Punishment for resistance.',
+                choices: [
+                    { text: 'Endure and keep dignity.', next: 'int_end_persecuted', score: 2 },
+                    { text: 'Endure.', next: 'int_end_persecuted', score: 1 }
+                ]
+            },
+            int_5b: {
+                text: 'You change your answer. Officials are satisfied. You feel diminished.',
+                choices: [
+                    { text: 'Resettlement and you leave.', next: 'int_end_escape', score: 0 },
+                    { text: 'Resettlement and you leave.', next: 'int_end_escape', score: 0 }
+                ]
+            },
+            int_5c: {
+                text: 'You step forward for your neighbor. Consequences follow.',
+                choices: [
+                    { text: 'You survive with integrity.', next: 'int_end_heroic', score: 2 },
+                    { text: 'You survive with integrity.', next: 'int_end_heroic', score: 2 }
+                ]
+            },
+            int_end_isolated: { text: 'You left alive, but alone.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            int_end_freed: { text: 'You were resettled early. A small mercy.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            int_end_resilient: { text: 'You survived through community. Never alone.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            int_end_neutral: { text: 'You survived without taking a stand.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            int_end_persecuted: { text: 'You resisted and paid. Unbroken.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            int_end_escape: { text: 'You compromised to leave. Survived, with regret.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+            int_end_heroic: { text: 'You left with integrity. Friendships forged in fire.', choices: [{ text: 'Close.', next: 'end', score: 0 }, { text: 'Close.', next: 'end', score: 0 }], isEnd: true },
+
+            end: {
+                text: 'Your journey is complete.',
+                choices: [],
+                isEnd: true,
+                showSummary: true
+            }
+        };
+
+        const narrativePanel = document.getElementById('narrative-panel');
+        const choicesPanel = document.getElementById('choices-panel');
+        const summaryPanel = document.getElementById('summary-panel');
+        const restartButton = document.getElementById('restart-button');
+
+        function renderNode() {
+            const node = nodes[state.nodeId];
+            if (!node) return;
+
+            narrativePanel.innerHTML = `<p>${node.text}</p>`;
+
+            if (node.showSummary || node.isEnd) {
+                showSummary();
+                return;
+            }
+
+            choicesPanel.innerHTML = node.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c.text}</button>`).join('');
+            document.querySelectorAll('.choice').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.dataset.idx);
+                    const choice = node.choices[idx];
+                    state.score += choice.score;
+                    state.stepCount += 1;
+                    state.history.push(choice.text);
+                    state.nodeId = choice.next;
+                    renderNode();
+                });
+            });
+        }
+
+        function showSummary() {
+            const pathMap = {
+                'corp_1': 'Corporate Associate',
+                'act_1': 'Civil Rights Activist',
+                'jew_1': 'Jewish Resident',
+                'int_1': 'Japanese American Internee'
+            };
+            
+            let pathName = 'Unknown Path';
+            for (let key in pathMap) {
+                if (state.history.length > 0) {
+                    const firstNode = nodes['start'].choices.find(c => c.next === key);
+                    if (firstNode && state.nodeId.startsWith(key.split('_')[0])) {
+                        pathName = pathMap[key];
+                        break;
+                    }
+                }
+            }
+            
+            let message = 'Your story is complete. ';
+            if (state.score >= 10) message += 'You chose integrity and community over comfort.';
+            else if (state.score >= 5) message += 'You balanced survival with your values.';
+            else message += 'You prioritized safety, though the cost was internal.';
+
+            narrativePanel.innerHTML = `<p>${message}</p>`;
+            summaryPanel.innerHTML = `<h2>Final Score</h2><ul><li><strong>Path:</strong> ${pathName}</li><li><strong>Score:</strong> ${state.score}</li><li><strong>Steps:</strong> ${state.stepCount}</li></ul>`;
+            summaryPanel.style.display = 'block';
+            choicesPanel.innerHTML = '';
+            restartButton.style.display = 'inline-block';
+        }
+
+        restartButton.addEventListener('click', () => {
+            state.path = null;
+            state.nodeId = 'start';
+            state.score = 0;
+            state.stepCount = 0;
+            state.history = [];
+            renderNode();
+        });
+
+        renderNode();
+    </script>
+</body>
+</html>
                 {
                     text: 'Monday morning. You are a mid-level analyst assigned to a new hiring algorithm. Your manager asks you to mark a candidate “culturally fit” despite the resume being clearly stronger than others.',
                     options: [
